@@ -4,29 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent SLA Monitor — Zion Tech Group</title>
-<meta name="description" content="AI agent SLA monitoring: tracks response/resolution times against contract targets, alerts on breach risk, and generates compliance reports.">
+<meta name="description" content="Compare ticket response and resolution times against agreed service-level targets in a free browser calculator.">
 <link rel="canonical" href="https://ziontechgroup.com/agent-sla-monitor/">
-<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:2rem;line-height:1.6;color:#111}header a{color:#0b5fff;text-decoration:none}.cta{display:inline-block;background:#0b5fff;color:#fff;padding:.7rem 1.4rem;border-radius:8px;text-decoration:none;margin:.3rem .5rem .3rem 0}nav{margin-top:3rem;border-top:1px solid #eee;padding-top:1rem}nav a{display:inline-block;margin:.2rem .8rem .2rem 0;color:#0b5fff}footer{margin-top:2rem;font-size:.85rem;color:#666}</style>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:2rem;line-height:1.6;color:#111}header a{color:#0b5fff;text-decoration:none}.cta{display:inline-block;background:#0b5fff;color:#fff;padding:.7rem 1.4rem;border-radius:8px;text-decoration:none;margin:.3rem .5rem .3rem 0}nav{margin-top:3rem;border-top:1px solid #eee;padding-top:1rem}nav a{display:inline-block;margin:.2rem .8rem .2rem 0;color:#0b5fff}footer{margin-top:2rem;font-size:.85rem;color:#666}
+fieldset{margin:1.25rem 0;padding:1rem;border:1px solid #ccc;border-radius:.5rem}legend{font-weight:700;padding:0 .3rem}.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem 1.5rem}.times label{display:grid;gap:.25rem}.times input{font:inherit;max-width:12rem;padding:.35rem .5rem}button{background:#114dc0;color:white;border:0;border-radius:.4rem;padding:.6rem 1rem;font:inherit;cursor:pointer}#sla-result{font-weight:600}.cta.secondary{background:#333}
+</style>
 </head>
 <body>
 <header><a href="https://ziontechgroup.com/">Zion Tech Group</a> / Agent SLA Monitor</header>
+<main>
 <h1>Agent SLA Monitor</h1>
-<p>AI agent SLA monitoring: tracks response/resolution times against contract targets, alerts on breach risk, and generates compliance reports.</p>
+<p>Compare a service ticket’s first response and resolution against its agreed targets. Enter the minutes counted under the contract, including any adjustments for service hours or authorised pauses.</p>
+<form id="sla-check" method="dialog">
+  <noscript>Enable JavaScript to compare ticket times on this page.</noscript>
+  <fieldset>
+    <legend>Ticket times in whole minutes</legend>
+    <div class="times">
+      <label>First response target <input name="responseTarget" type="number" min="0" step="1" required value="30"></label>
+      <label>Actual first response <input name="responseActual" type="number" min="0" step="1" required value="25"></label>
+      <label>Resolution target <input name="resolutionTarget" type="number" min="0" step="1" required value="240"></label>
+      <label>Actual resolution <input name="resolutionActual" type="number" min="0" step="1" required value="270"></label>
+    </div>
+  </fieldset>
+  <button type="submit">Compare times</button>
+  <p id="sla-result" role="status" aria-live="polite"></p>
+</form>
+<p>The starting values are a sample ticket. The comparison runs in your browser. Use the original ticket and contract when preparing a customer report.</p>
+<h2>Plan a service-level review</h2>
+<p>For a free online Discovery, describe how your team records the first response, when the service clock pauses and who signs off on resolution. You can request written recommendations by email.</p>
 <p>
-<a class="cta" href="https://ziontechgroup.com/en/plans/">View Plans &amp; Pricing</a>
-<a class="cta" href="https://ziontechgroup.com/discovery/" style="background:#111">Book a Discovery Call</a>
+<a class="cta" href="https://ziontechgroup.com/en/discovery/#dq">Start free online Discovery</a>
+<a class="cta secondary" href="https://ziontechgroup.com/en/plans/">View plans and pricing</a>
 </p>
-<h2>How it works</h2>
-<ol>
-<li><strong>Connect</strong> your ticketing/CRM and SLA contract terms.</li>
-<li><strong>AI monitors</strong> every ticket against targets and predicts breach risk.</li>
-<li><strong>Act</strong> with alerts, escalations, and client-ready compliance reports.</li>
-</ol>
-<nav>
+</main>
+<nav aria-label="Related Zion tools">
 <h2>Explore the Zion App Network</h2>
 <a href="https://ziontechgroup.com/">ziontechgroup.com</a>
 <a href="https://ziontechgroup.com/en/plans/">Plans & Pricing</a>
-<a href="https://ziontechgroup.com/discovery/">Book a Discovery Call</a>
+<a href="https://ziontechgroup.com/en/discovery/#dq">Free online Discovery</a>
+<a href="https://ziontechgroup.com/apps/">Apps catalog</a>
 <a href="https://ziontechgroup.com/tools/">All AI Tools</a>
 <a href="https://ziontechgroup.com/zion-ai-spare-parts-matcher/">Zion AI Spare Parts Matcher</a>
 <a href="https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/">Zion AI Field Dispatch Optimizer</a>
@@ -41,5 +57,29 @@
 <a href="https://ziontechgroup.com/energy-sla-reporter/">Energy SLA Reporter</a>
 </nav>
 <footer>© 2026 Zion Tech Group · <a href="https://ziontechgroup.com/">ziontechgroup.com</a> · Part of the Zion App Network</footer>
+<script>
+const slaForm = document.getElementById('sla-check');
+const slaResult = document.getElementById('sla-result');
+const minutes = new Intl.NumberFormat('en', { maximumFractionDigits: 0 });
+
+function describeTime(label, actual, target) {
+  const difference = actual - target;
+  if (difference === 0) return label + ' met the target exactly.';
+  const duration = minutes.format(Math.abs(difference));
+  const direction = difference > 0 ? 'over' : 'under';
+  return label + ' finished ' + duration + ' min ' + direction + ' target.';
+}
+
+slaForm.addEventListener('input', () => { slaResult.textContent = ''; });
+slaForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!slaForm.reportValidity()) return;
+  const fields = slaForm.elements;
+  slaResult.textContent = [
+    describeTime('First response', fields.responseActual.valueAsNumber, fields.responseTarget.valueAsNumber),
+    describeTime('Resolution', fields.resolutionActual.valueAsNumber, fields.resolutionTarget.valueAsNumber)
+  ].join(' ');
+});
+</script>
 </body>
 </html>
