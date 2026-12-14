@@ -1,49 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agent SLA Monitor — Zion Tech Group</title>
-<meta name="description" content="Compare ticket response and resolution times against agreed service-level targets in a free browser calculator.">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent SLA Monitor · Check service targets | Zion Tech Group</title>
+<meta name="description" content="Compare a ticket’s first response and resolution with agreed targets. Use whole minutes after accounting for service hours and authorised pauses.">
 <link rel="canonical" href="https://ziontechgroup.com/agent-sla-monitor/">
-<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:2rem;line-height:1.6;color:#111}header a{color:#0b5fff;text-decoration:none}.cta{display:inline-block;background:#0b5fff;color:#fff;padding:.7rem 1.4rem;border-radius:8px;text-decoration:none;margin:.3rem .5rem .3rem 0}nav{margin-top:3rem;border-top:1px solid #eee;padding-top:1rem}nav a{display:inline-block;margin:.2rem .8rem .2rem 0;color:#0b5fff}footer{margin-top:2rem;font-size:.85rem;color:#666}
-fieldset{margin:1.25rem 0;padding:1rem;border:1px solid #ccc;border-radius:.5rem}legend{font-weight:700;padding:0 .3rem}.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem 1.5rem}.times label{display:grid;gap:.25rem}.times input{font:inherit;max-width:12rem;padding:.35rem .5rem}button{background:#114dc0;color:white;border:0;border-radius:.4rem;padding:.6rem 1rem;font:inherit;cursor:pointer}#sla-result{font-weight:600}.cta.secondary{background:#333}
-</style>
-</head>
-<body>
-<header><a href="https://ziontechgroup.com/">Zion Tech Group</a> / Agent SLA Monitor</header>
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/agent-sla-monitor/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/agent-sla-monitor/pt/">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/agent-sla-monitor/es/">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/agent-sla-monitor/fr/">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/agent-sla-monitor/de/">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/agent-sla-monitor/">
+<link rel="stylesheet" href="./tool.css"><script defer src="./tool.js"></script>
+</head><body>
+<a class="skip" href="#sla-check">Skip to the tool</a>
+<header><a href="https://ziontechgroup.com/en/">Zion Tech Group</a><nav aria-label="English"><a href="https://ziontechgroup.com/agent-sla-monitor/" hreflang="en" lang="en" aria-current="page">English</a> <a href="https://ziontechgroup.com/agent-sla-monitor/pt/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="https://ziontechgroup.com/agent-sla-monitor/es/" hreflang="es" lang="es">Español</a> <a href="https://ziontechgroup.com/agent-sla-monitor/fr/" hreflang="fr" lang="fr">Français</a> <a href="https://ziontechgroup.com/agent-sla-monitor/de/" hreflang="de" lang="de">Deutsch</a></nav></header>
 <main>
-<h1>Agent SLA Monitor</h1>
-<p>Compare a service ticket’s first response and resolution against its agreed targets. Enter the minutes counted under the contract, including any adjustments for service hours or authorised pauses.</p>
-<form id="sla-check" method="dialog">
-  <noscript>Enable JavaScript to compare ticket times on this page.</noscript>
-  <fieldset>
-    <legend>Ticket times in whole minutes</legend>
-    <div class="times">
-      <label>First response target <input name="responseTarget" type="number" min="0" step="1" required value="30"></label>
-      <label>Actual first response <input name="responseActual" type="number" min="0" step="1" required value="25"></label>
-      <label>Resolution target <input name="resolutionTarget" type="number" min="0" step="1" required value="240"></label>
-      <label>Actual resolution <input name="resolutionActual" type="number" min="0" step="1" required value="270"></label>
-    </div>
-  </fieldset>
-  <button type="submit">Compare times</button>
-  <p id="sla-result" role="status" aria-live="polite"></p>
+<p class="kicker">Service desk / Agent SLA Monitor</p>
+<h1>Check service targets</h1>
+<p>Compare a ticket’s first response and resolution with agreed targets. Use whole minutes after accounting for service hours and authorised pauses.</p>
+<form method="dialog" id="sla-check" autocomplete="off" tabindex="-1">
+<noscript>Enable JavaScript to run this tool.</noscript>
+<div class="fields">
+<label>First response target<input name="responseTarget" type="number" min="0" max="100000000" step="1" value="30" required></label>
+<label>Actual first response<input name="responseActual" type="number" min="0" max="100000000" step="1" value="25" required></label>
+<label>Resolution target<input name="resolutionTarget" type="number" min="0" max="100000000" step="1" value="240" required></label>
+<label>Actual resolution<input name="resolutionActual" type="number" min="0" max="100000000" step="1" value="270" required></label>
+</div>
+<p class="note">Use the sample values or replace them. Changes stay in this tab. Switching languages restores the example.</p>
+<button type="submit">Compare times</button>
+<div id="sla-result" class="result" role="status" aria-live="polite" tabindex="-1"></div>
 </form>
-<p>The starting values are a sample ticket. The comparison runs in your browser. Use the original ticket and contract when preparing a customer report.</p>
-<h2>Plan a service-level review</h2>
-<p>For a free online Discovery, describe how your team records the first response, when the service clock pauses and who signs off on resolution. You can request written recommendations by email.</p>
-<p>
-<a class="cta" href="https://ziontechgroup.com/en/discovery/#dq">Start free online Discovery</a>
-<a class="cta secondary" href="https://ziontechgroup.com/en/plans/">View plans and pricing</a>
-</p>
-</main>
-<nav aria-label="Related Zion tools">
-<h2>Explore the Zion App Network</h2>
-<a href="https://ziontechgroup.com/">ziontechgroup.com</a>
-<a href="https://ziontechgroup.com/en/plans/">Plans & Pricing</a>
-<a href="https://ziontechgroup.com/en/discovery/#dq">Free online Discovery</a>
-<a href="https://ziontechgroup.com/apps/">Apps catalog</a>
-<a href="https://ziontechgroup.com/tools/">All AI Tools</a>
+<p class="note">Check the original ticket and contract before reporting the result.</p>
+<h2>Related tools</h2>
+<nav class="tools" aria-label="Related tools"><a href="https://ziontechgroup.com/zion-ai-ticket-sentinel/">Ticket triage</a>
+<a href="https://ziontechgroup.com/incident-comms-writer/">Draft an incident update</a>
+<a href="https://ziontechgroup.com/apps-network/">Other Zion apps</a></nav>
+<p>Start with free online Discovery to review how your team records response times, exceptions and next steps.</p>
+<nav><a href="https://ziontechgroup.com/en/discovery/#dq">Free online Discovery</a> <a href="https://ziontechgroup.com/apps/">App directory</a> <a href="https://ziontechgroup.com/en/plans/">Plans and pricing (English)</a></nav>
+<details><summary>Other Zion apps</summary><nav><a href="https://ziontechgroup.com/tools/">Tools</a>
 <a href="https://ziontechgroup.com/zion-ai-spare-parts-matcher/">Zion AI Spare Parts Matcher</a>
 <a href="https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/">Zion AI Field Dispatch Optimizer</a>
 <a href="https://ziontechgroup.com/zion-ai-ticket-triage/">Zion AI Ticket Triage</a>
@@ -54,32 +48,8 @@ fieldset{margin:1.25rem 0;padding:1rem;border:1px solid #ccc;border-radius:.5rem
 <a href="https://ziontechgroup.com/depot-stock-balancer/">Depot Stock Balancer</a>
 <a href="https://ziontechgroup.com/licitacao-radar/">Licitacao Radar</a>
 <a href="https://ziontechgroup.com/ops-runbook-ai/">Ops Runbook AI</a>
-<a href="https://ziontechgroup.com/energy-sla-reporter/">Energy SLA Reporter</a>
-</nav>
-<footer>© 2026 Zion Tech Group · <a href="https://ziontechgroup.com/">ziontechgroup.com</a> · Part of the Zion App Network</footer>
-<script>
-const slaForm = document.getElementById('sla-check');
-const slaResult = document.getElementById('sla-result');
-const minutes = new Intl.NumberFormat('en', { maximumFractionDigits: 0 });
-
-function describeTime(label, actual, target) {
-  const difference = actual - target;
-  if (difference === 0) return label + ' met the target exactly.';
-  const duration = minutes.format(Math.abs(difference));
-  const direction = difference > 0 ? 'over' : 'under';
-  return label + ' finished ' + duration + ' min ' + direction + ' target.';
-}
-
-slaForm.addEventListener('input', () => { slaResult.textContent = ''; });
-slaForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (!slaForm.reportValidity()) return;
-  const fields = slaForm.elements;
-  slaResult.textContent = [
-    describeTime('First response', fields.responseActual.valueAsNumber, fields.responseTarget.valueAsNumber),
-    describeTime('Resolution', fields.resolutionActual.valueAsNumber, fields.resolutionTarget.valueAsNumber)
-  ].join(' ');
-});
-</script>
-</body>
-</html>
+<a href="https://ziontechgroup.com/energy-sla-reporter/">Energy SLA Reporter</a></nav></details>
+</main>
+<footer>© 2026 Zion Tech Group <a href="https://github.com/Zion-support/agent-sla-monitor">Source code</a></footer>
+<script type="application/json" id="words">["Compare a ticket’s first response and resolution with agreed targets. Use whole minutes after accounting for service hours and authorised pauses.", "First response target", "Actual first response", "Resolution target", "Actual resolution", "Compare times", "First response", "Resolution", "Exactly on target", "Under target by", "Over target by", "Check the original ticket and contract before reporting the result."]</script>
+</body></html>
